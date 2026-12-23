@@ -1,4 +1,4 @@
-const C="hoiku-2026.12.23-1";
+const C="hoiku-2026.12.23-2";
 const FILES=["./","index.html","questions.js","manifest.json","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:"reload"})))).catch(()=>{}));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(x=>x.startsWith("hoiku-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
